@@ -424,17 +424,18 @@ select.input{appearance:none;cursor:pointer;}
         <button class="btn btn-ghost" style="width:100%;" onclick="guestLogin()">Ver como invitado</button>
       </div>
       <div class="auth-form-panel" id="af-register">
-        <div class="field" id="f-rname"><label class="label">Nombre completo</label><input class="input" id="reg-name" type="text" placeholder="Santiago García"/><span class="field-error">Campo requerido.</span></div>
-        <div class="field" id="f-rhandle"><label class="label">Usuario</label><input class="input" id="reg-handle" type="text" placeholder="santiago"/><span class="field-error">Campo requerido.</span></div>
+        <div class="field" id="f-rname"><label class="label">Nombre completo</label><input class="input" id="reg-name" type="text" maxlength="50" placeholder="Santiago García"/><span class="field-error">Campo requerido.</span></div>
+        <div class="field" id="f-rhandle"><label class="label">Usuario</label><input class="input" id="reg-handle" type="text" maxlength="20" placeholder="santiago"/><span class="field-error">3 a 20 caracteres: letras, números, _ o .</span></div>
         <div class="field"><label class="label">País</label><input class="input" id="reg-country" type="text" placeholder="Argentina"/></div>
         <div class="field" id="f-remail"><label class="label">Email</label><input class="input" id="reg-email" type="email" placeholder="tu@email.com"/><span class="field-error">Email inválido.</span></div>
-        <div class="field" id="f-rpass"><label class="label">Contraseña</label><input class="input" id="reg-pass" type="password" placeholder="Mínimo 6 caracteres" onkeydown="if(event.key==='Enter')doRegister()"/><span class="field-error">Mínimo 6 caracteres.</span></div>
+        <div class="field" id="f-rpass"><label class="label">Contraseña</label><input class="input" id="reg-pass" type="password" placeholder="Mínimo 8 caracteres" onkeydown="if(event.key==='Enter')doRegister()"/><span class="field-error">Mínimo 8 caracteres.</span></div>
+        <label style="display:flex;gap:8px;align-items:flex-start;font-size:12px;color:var(--text-2);line-height:1.5;"><input type="checkbox" id="reg-accept" style="margin-top:3px;"/><span>Acepto los <a href="#" onclick="openModal('termsModal');return false;" style="color:var(--blue);">Términos y Condiciones</a> y leí la <a href="#" onclick="openModal('privacyModal');return false;" style="color:var(--blue);">Política de Privacidad</a>.</span></label>
         <div class="auth-error" id="reg-error"></div>
         <button class="btn btn-solid" id="registerBtn" style="width:100%;margin-top:4px;" onclick="doRegister()">Crear cuenta</button>
       </div>
     </div>
     <div style="text-align:center;font-size:11px;color:var(--text-3);margin-top:18px;line-height:1.5;">
-      Al continuar, aceptás nuestros<br/><a href="#" onclick="openModal('termsModal');return false;" style="color:var(--blue);text-decoration:none;">Términos y Condiciones</a>
+      Al continuar, aceptás los <a href="#" onclick="openModal('termsModal');return false;" style="color:var(--blue);text-decoration:none;">Términos y Condiciones</a><br/>y confirmás haber leído la <a href="#" onclick="openModal('privacyModal');return false;" style="color:var(--blue);text-decoration:none;">Política de Privacidad</a>.
     </div>
   </div>
 </div>
@@ -518,7 +519,7 @@ select.input{appearance:none;cursor:pointer;}
             <div id="threadReplyBox" class="card" style="padding:16px;margin-top:12px;">
               <div style="font-size:13px;font-weight:500;margin-bottom:10px;">Tu respuesta</div>
               <div id="replyLatexPreview" class="latex-preview" style="display:none;"></div>
-              <textarea class="input" id="replyText" placeholder="Escribí tu respuesta… Usá $formula$ para LaTeX" style="min-height:80px;" oninput="previewLatex('replyText','replyLatexPreview')"></textarea>
+              <textarea class="input" id="replyText" maxlength="3000" placeholder="Escribí tu respuesta… Usá $formula$ para LaTeX" style="min-height:80px;" oninput="previewLatex('replyText','replyLatexPreview')"></textarea>
               <div style="display:flex;justify-content:flex-end;margin-top:8px;">
                 <button class="btn btn-solid btn-sm" onclick="submitReply()">Responder</button>
               </div>
@@ -590,7 +591,7 @@ select.input{appearance:none;cursor:pointer;}
           <h2 style="font-family:var(--font-serif);font-size:22px;font-weight:400;margin-bottom:6px;">Sugerencias</h2>
           <p style="font-size:13px;color:var(--text-3);margin-bottom:28px;">¿Tenés una idea para mejorar Zeta? Mandala acá.</p>
           <div class="card" style="padding:24px;display:flex;flex-direction:column;gap:16px;">
-            <div class="field"><label class="label">Tu sugerencia</label><textarea class="input" id="fb-text" placeholder="Escribí tu idea, problema o feedback…" style="min-height:120px;"></textarea></div>
+            <div class="field"><label class="label">Tu sugerencia</label><textarea class="input" id="fb-text" maxlength="2000" placeholder="Escribí tu idea, problema o feedback…" style="min-height:120px;"></textarea></div>
             <div class="field"><label class="label">Categoría</label><select class="input" id="fb-cat"><option value="feature">Nueva funcionalidad</option><option value="bug">Reportar un error</option><option value="diseno">Diseño / UX</option><option value="contenido">Contenido matemático</option><option value="otro">Otro</option></select></div>
             <div style="display:flex;justify-content:flex-end;"><button class="btn btn-solid" id="sendFeedbackBtn" onclick="sendFeedback()">Enviar sugerencia</button></div>
           </div>
@@ -645,6 +646,12 @@ select.input{appearance:none;cursor:pointer;}
             </div>
           </div>
 
+          <div class="card" style="padding:20px;margin-bottom:24px;">
+            <div style="font-size:15px;font-weight:500;margin-bottom:6px;">🚩 Reportes</div>
+            <p style="font-size:12.5px;color:var(--text-3);margin-bottom:14px;">Contenido reportado por la comunidad.</p>
+            <div id="reportsList"><div style="font-size:12.5px;color:var(--text-3);">Cargando…</div></div>
+          </div>
+
           <div style="font-size:15px;font-weight:500;margin-bottom:14px;">📬 Sugerencias recibidas</div>
           <div class="filters" style="margin-bottom:16px;">
             <button class="filter-pill active" onclick="filterFeedback('todos',this)">Todas</button>
@@ -682,6 +689,10 @@ select.input{appearance:none;cursor:pointer;}
             <div><div class="pstat-num" id="myPoints">0</div><div class="pstat-label">puntos</div></div>
           </div>
           <div class="badge-row" id="myBadges"></div>
+          <div style="margin-top:32px;padding-top:20px;border-top:1px solid var(--border);display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-ghost btn-sm" onclick="openModal('privacyModal')">Política de privacidad</button>
+            <button class="btn btn-ghost btn-sm" style="color:var(--danger);" onclick="openDeleteAccount()">Eliminar mi cuenta</button>
+          </div>
         </div>
       </div>
 
@@ -721,7 +732,7 @@ select.input{appearance:none;cursor:pointer;}
     <div class="modal-sub">Compartí algo con la comunidad. Podés usar $formula$ para escribir LaTeX.</div>
     <div style="display:flex;flex-direction:column;gap:14px;">
       <div class="field" id="f-problem">
-        <textarea class="input" id="np-problem" placeholder="¿Qué querés compartir? Ej: Encontré una forma linda de resolver este límite: $\lim_{x\to0}\frac{\sin x}{x}=1$" style="min-height:130px;" oninput="previewLatex('np-problem','npLatexPreview')"></textarea>
+        <textarea class="input" id="np-problem" maxlength="5000" placeholder="¿Qué querés compartir? Ej: Encontré una forma linda de resolver este límite: $\lim_{x\to0}\frac{\sin x}{x}=1$" style="min-height:130px;" oninput="previewLatex('np-problem','npLatexPreview')"></textarea>
         <span class="field-error">Escribí algo antes de publicar.</span>
       </div>
       <div id="npLatexPreview" class="latex-preview" style="display:none;"></div>
@@ -764,13 +775,13 @@ select.input{appearance:none;cursor:pointer;}
       </div>
       <div class="field" id="f-threadstatement">
         <label class="label">Enunciado *</label>
-        <textarea class="input" id="th-statement" placeholder="Escribí el enunciado del problema. Usá $formula$ para LaTeX" style="min-height:110px;" oninput="previewLatex('th-statement','thStatementPreview')"></textarea>
+        <textarea class="input" id="th-statement" maxlength="5000" placeholder="Escribí el enunciado del problema. Usá $formula$ para LaTeX" style="min-height:110px;" oninput="previewLatex('th-statement','thStatementPreview')"></textarea>
         <span class="field-error">El enunciado es obligatorio.</span>
       </div>
       <div id="thStatementPreview" class="latex-preview" style="display:none;"></div>
       <div class="field">
         <label class="label">Descripción (opcional)</label>
-        <textarea class="input" id="th-desc" placeholder="Contexto, fuente, hint…" style="min-height:60px;" oninput="previewLatex('th-desc','thDescPreview')"></textarea>
+        <textarea class="input" id="th-desc" maxlength="2000" placeholder="Contexto, fuente, hint…" style="min-height:60px;" oninput="previewLatex('th-desc','thDescPreview')"></textarea>
       </div>
       <div id="thDescPreview" class="latex-preview" style="display:none;"></div>
       <div>
@@ -820,10 +831,10 @@ select.input{appearance:none;cursor:pointer;}
         <div style="font-size:11px;color:var(--text-3);margin-top:4px;">Clic para cambiar foto · máx 2MB</div>
         <input type="file" id="avatarFileInput" accept="image/*" style="display:none;" onchange="handleAvatarFile(this)"/>
       </div>
-      <div class="field"><label class="label">Nombre completo</label><input class="input" id="ep-name" type="text" placeholder="Santiago García"/></div>
-      <div class="field"><label class="label">Usuario</label><input class="input" id="ep-handle" type="text" placeholder="santiago"/></div>
-      <div class="field"><label class="label">País</label><input class="input" id="ep-country" type="text" placeholder="Argentina"/></div>
-      <div class="field"><label class="label">Bio</label><textarea class="input" id="ep-bio" placeholder="Contá algo sobre vos…" style="min-height:72px;"></textarea></div>
+      <div class="field"><label class="label">Nombre completo</label><input class="input" id="ep-name" type="text" maxlength="50" placeholder="Santiago García"/></div>
+      <div class="field"><label class="label">Usuario</label><input class="input" id="ep-handle" type="text" maxlength="20" placeholder="santiago"/></div>
+      <div class="field"><label class="label">País</label><input class="input" id="ep-country" type="text" maxlength="40" placeholder="Argentina"/></div>
+      <div class="field"><label class="label">Bio</label><textarea class="input" id="ep-bio" maxlength="300" placeholder="Contá algo sobre vos…" style="min-height:72px;"></textarea></div>
       <div class="field"><label class="label">Medallas / logros</label><input class="input" id="ep-badges" type="text" placeholder="IMO Plata 2024, OMA Oro…"/><span style="font-size:11px;color:var(--text-3);margin-top:3px;">Separalos con comas. Serán revisados.</span></div>
       <div style="display:flex;gap:8px;justify-content:flex-end;">
         <button class="btn btn-ghost" onclick="closeModal('editProfileModal')">Cancelar</button>
@@ -867,6 +878,42 @@ select.input{appearance:none;cursor:pointer;}
   </div>
 </div>
 
+<div class="modal-backdrop" id="privacyModal">
+  <div class="modal modal-wide">
+    <button class="modal-close" onclick="closeModal('privacyModal')">✕</button>
+    <div class="modal-title">Política de Privacidad</div>
+    <div class="modal-sub">Borrador técnico — requiere revisión legal profesional antes de considerarse definitivo.</div>
+    <div style="max-height:60vh;overflow-y:auto;font-size:12.5px;color:var(--text-2);line-height:1.7;display:flex;flex-direction:column;gap:14px;padding-right:6px;">
+      <div><b style="color:var(--text-1);">1. Responsable</b><br/>[COMPLETAR: nombre y apellido de la persona adulta responsable del tratamiento de los datos]. Contacto para consultas, rectificación o eliminación de datos: [COMPLETAR: email de contacto]. También podés escribirnos desde la sección Sugerencias dentro de la app.</div>
+      <div><b style="color:var(--text-1);">2. Qué datos recolectamos y para qué</b><br/>• <b>Email</b>: para iniciar sesión y recuperar tu contraseña. Se guarda en un espacio privado al que solo accede tu cuenta; nunca se muestra a otros usuarios.<br/>• <b>Nombre, usuario, país, bio, medallas declaradas y foto</b>: arman tu perfil público.<br/>• <b>Posts, comentarios, hilos y respuestas</b> (y las imágenes que adjuntes): para que puedas participar en la comunidad.<br/>• <b>Mensajes privados</b>: solo los ven las personas del chat. No están cifrados de punta a punta.<br/>• <b>Sugerencias y reportes</b>: solo los ve el equipo de Zeta.<br/>No pedimos datos sensibles. Te pedimos no publicar teléfono, dirección, escuela ni datos de terceros.</div>
+      <div><b style="color:var(--text-1);">3. Qué es público y qué es privado</b><br/>Es visible para cualquier persona que entre a Zeta (incluso como invitada): tu nombre, usuario, país, bio, medallas, foto y todo lo que publiques. Es privado: tu email, tus mensajes y tus notificaciones. Las fotos se reducen y se re-generan en tu dispositivo antes de subirse, lo que elimina los metadatos (por ejemplo, la ubicación GPS).</div>
+      <div><b style="color:var(--text-1);">4. Proveedores</b><br/>Zeta usa Google Firebase (autenticación y base de datos) y Vercel (alojamiento). Estos proveedores pueden procesar datos en servidores fuera de Argentina. La app también carga fuentes y librerías desde servidores de terceros (Google Fonts, cdnjs), que pueden ver tu dirección IP. [REVISIÓN LEGAL: transferencia internacional de datos].</div>
+      <div><b style="color:var(--text-1);">5. Seguridad</b><br/>Aplicamos reglas de acceso en la base de datos y conexiones HTTPS. Ningún sistema es 100% seguro y no podemos garantizarlo.</div>
+      <div><b style="color:var(--text-1);">6. Conservación y eliminación</b><br/>Conservamos tus datos mientras tu cuenta esté activa. Desde Mi cuenta → "Eliminar mi cuenta" se borran tu perfil, foto, email guardado, posts, notificaciones, seguidos/seguidores, bloqueos, academias enviadas y tu cuenta de acceso. Hilos y respuestas en foros y mensajes privados no se borran automáticamente (pedinos su eliminación por el canal de contacto). Los proveedores pueden conservar copias de respaldo por un tiempo limitado.</div>
+      <div><b style="color:var(--text-1);">7. Tus derechos</b><br/>Podés acceder, rectificar, actualizar y suprimir tus datos personales (Ley 25.326). Podés editar tu perfil en cualquier momento, eliminar tu cuenta o escribirnos. La Agencia de Acceso a la Información Pública (AAIP) es el órgano de control de la Ley 25.326 y recibe denuncias.</div>
+      <div><b style="color:var(--text-1);">8. Menores de edad</b><br/>Zeta puede ser usada por estudiantes menores. Recomendamos usarla con conocimiento de un adulto responsable. Podés bloquear usuarios y reportar contenido. [REVISIÓN LEGAL: edad mínima y consentimiento de madres, padres o tutores].</div>
+      <div><b style="color:var(--text-1);">9. Cambios</b><br/>Si cambiamos esta política, publicaremos la nueva versión en la app. Última actualización: [COMPLETAR: fecha].</div>
+    </div>
+    <div style="display:flex;justify-content:flex-end;margin-top:20px;">
+      <button class="btn btn-solid" onclick="closeModal('privacyModal')">Entendido</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="deleteAccountModal">
+  <div class="modal" style="max-width:420px;">
+    <button class="modal-close" onclick="closeModal('deleteAccountModal')">✕</button>
+    <div class="modal-title" style="font-size:18px;">Eliminar mi cuenta</div>
+    <div style="font-size:12.5px;color:var(--text-2);line-height:1.6;margin:8px 0 14px;">Se borran de forma permanente tu perfil y foto, tu email guardado, tus posts, notificaciones, seguidos/seguidores, bloqueos, las academias que enviaste y tu cuenta de acceso. <b>No se borran automáticamente</b> tus hilos y respuestas en foros ni tus mensajes privados (los ve la otra persona): pedinos eliminarlos desde Sugerencias antes de borrar la cuenta. No se puede deshacer.</div>
+    <div class="field" id="da-pass-field" style="display:none;margin-bottom:10px;"><label class="label">Tu contraseña (para confirmar)</label><input class="input" id="da-pass" type="password" autocomplete="current-password"/></div>
+    <div class="field" style="margin-bottom:16px;"><label class="label">Escribí ELIMINAR para confirmar</label><input class="input" id="da-confirm" type="text" autocomplete="off"/></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;">
+      <button class="btn btn-ghost" onclick="closeModal('deleteAccountModal')">Cancelar</button>
+      <button class="btn btn-danger" id="deleteAccountBtn" onclick="deleteMyAccount()">Eliminar definitivamente</button>
+    </div>
+  </div>
+</div>
+
 <div class="modal-backdrop" id="termsModal">
   <div class="modal modal-wide">
     <button class="modal-close" onclick="closeModal('termsModal')">✕</button>
@@ -897,11 +944,12 @@ import { getAuth, createUserWithEmailAndPassword,
          signInWithEmailAndPassword, signOut,
          onAuthStateChanged, updateProfile,
          signInAnonymously, GoogleAuthProvider,
-         signInWithPopup, sendPasswordResetEmail }    from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+         signInWithPopup, sendPasswordResetEmail,
+         deleteUser, reauthenticateWithPopup, reauthenticateWithCredential, EmailAuthProvider }    from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { initializeFirestore, collection, addDoc, getDocs,
          onSnapshot, query, orderBy, serverTimestamp,
          doc, updateDoc, getDoc, setDoc, increment,
-         deleteDoc, where }                           from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+         deleteDoc, where, arrayUnion }                           from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 /* ══════════════════════════════════════
    HELPERS — siempre primero
@@ -938,6 +986,41 @@ function sanitizeImageUrl(url) {
   if (/^https:\/\//i.test(trimmed)) return trimmed;
   return '';
 }
+const DEBUG = ['localhost','127.0.0.1'].includes(location.hostname);
+function logWarn(...a) { if (DEBUG) console.warn(...a); }
+
+function sanitizeLinkUrl(url) {
+  if (!url || typeof url !== 'string') return '';
+  try {
+    const u = new URL(url.trim());
+    return (u.protocol === 'https:' || u.protocol === 'http:') ? u.href : '';
+  } catch { return ''; }
+}
+
+function fileToSafeDataUrl(file, maxDim, quality) {
+  return new Promise((resolve, reject) => {
+    if (!file || !/^image\//.test(file.type)) return reject(new Error('type'));
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      try {
+        let w = img.naturalWidth, h = img.naturalHeight;
+        if (!w || !h) throw new Error('size');
+        const scale = Math.min(1, maxDim / Math.max(w, h));
+        w = Math.max(1, Math.round(w * scale)); h = Math.max(1, Math.round(h * scale));
+        const canvas = document.createElement('canvas');
+        canvas.width = w; canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h);
+        ctx.drawImage(img, 0, 0, w, h);
+        resolve(canvas.toDataURL('image/jpeg', quality));
+      } catch (e) { reject(e); } finally { URL.revokeObjectURL(url); }
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('load')); };
+    img.src = url;
+  });
+}
+
 function hl(t, q) {
   if (!q) return t;
   return t.replace(new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')})`, 'gi'), '<b>$1</b>');
@@ -1035,7 +1118,7 @@ onAuthStateChanged(auth, async user => {
       if (postsUnsubscribe) { postsUnsubscribe(); postsUnsubscribe = null; }
     }
   } catch(e) {
-    console.error('Auth error:', e);
+    logWarn('Auth error:', e);
     document.getElementById('loadingScreen').style.display = 'none';
     document.getElementById('app').style.display           = 'none';
     document.getElementById('auth-screen').style.display   = 'flex';
@@ -1074,38 +1157,67 @@ window.forgotPassword = async () => {
   }
   try {
     await sendPasswordResetEmail(auth, email);
-    errEl.classList.remove('show');
-    toast('✓ Te enviamos un email para restablecer tu contraseña');
   } catch(e) {
-    errEl.textContent = 'No pudimos enviar el email. Revisá que esté bien escrito.';
-    errEl.classList.add('show');
+    if (e.code === 'auth/invalid-email') {
+      errEl.textContent = 'Ese email no es válido.';
+      errEl.classList.add('show');
+      return;
+    }
+    logWarn(e);
   }
+  errEl.classList.remove('show');
+  toast('Si ese email tiene una cuenta, te enviamos un correo para restablecer la contraseña');
 };
+
+async function refreshOwnProfile(uid) {
+  try {
+    const snap = await getDoc(doc(db,'users',uid));
+    if (snap.exists()) {
+      userProfile = snap.data();
+      if (document.getElementById('app').style.display !== 'none') updateUIUser();
+    }
+  } catch(e) { logWarn(e); }
+}
 
 window.doRegister = async () => {
   const name    = document.getElementById('reg-name').value.trim();
   const handle  = document.getElementById('reg-handle').value.trim().replace('@','');
   const email   = document.getElementById('reg-email').value.trim();
   const pass    = document.getElementById('reg-pass').value;
-  const country = document.getElementById('reg-country').value.trim() || 'Argentina';
-  let ok = true;
-  document.getElementById('f-rname').classList.toggle('has-error',!name);   if(!name) ok=false;
-  document.getElementById('f-rhandle').classList.toggle('has-error',!handle); if(!handle) ok=false;
-  document.getElementById('f-remail').classList.toggle('has-error',!/\S+@\S+\.\S+/.test(email)); if(!/\S+@\S+\.\S+/.test(email)) ok=false;
-  document.getElementById('f-rpass').classList.toggle('has-error',pass.length<6); if(pass.length<6) ok=false;
-  if (!ok) return;
+  const country = (document.getElementById('reg-country').value.trim() || 'Argentina').slice(0,40);
+  const errEl   = document.getElementById('reg-error');
+  const nameOk   = name.length >= 1 && name.length <= 50;
+  const handleOk = /^[a-zA-Z0-9_.]{3,20}$/.test(handle);
+  const emailOk  = /^\S+@\S+\.\S+$/.test(email) && email.length <= 254;
+  const passOk   = pass.length >= 8;
+  document.getElementById('f-rname').classList.toggle('has-error', !nameOk);
+  document.getElementById('f-rhandle').classList.toggle('has-error', !handleOk);
+  document.getElementById('f-remail').classList.toggle('has-error', !emailOk);
+  document.getElementById('f-rpass').classList.toggle('has-error', !passOk);
+  if (!(nameOk && handleOk && emailOk && passOk)) return;
+  if (!document.getElementById('reg-accept').checked) {
+    errEl.textContent = 'Tenés que aceptar los Términos y Condiciones y leer la Política de Privacidad.';
+    errEl.classList.add('show');
+    return;
+  }
+  errEl.classList.remove('show');
   const btn = document.getElementById('registerBtn');
   btn.innerHTML = '<div class="spinner"></div>'; btn.disabled = true;
   try {
     const cred = await createUserWithEmailAndPassword(auth, email, pass);
     await updateProfile(cred.user, { displayName: name });
     await setDoc(doc(db,'users',cred.user.uid), {
-      name, handle, country, email, bio:'', badges:[], avatar:'',
+      name, handle, country, bio:'', badges:[], avatar:'',
       followers:0, following:0, createdAt: serverTimestamp()
     });
+    await setDoc(doc(db,'users',cred.user.uid,'private','main'), { email, createdAt: serverTimestamp() });
+    await refreshOwnProfile(cred.user.uid);
   } catch(e) {
-    document.getElementById('reg-error').textContent = e.code==='auth/email-already-in-use'?'Email ya registrado.':'Error al registrarse.';
-    document.getElementById('reg-error').classList.add('show');
+    logWarn(e);
+    errEl.textContent = e.code === 'auth/weak-password'
+      ? 'Elegí una contraseña más segura (mínimo 8 caracteres).'
+      : 'No pudimos crear la cuenta. Revisá los datos o probá iniciar sesión.';
+    errEl.classList.add('show');
     btn.innerHTML = 'Crear cuenta'; btn.disabled = false;
   }
 };
@@ -1122,20 +1234,24 @@ window.googleLogin = async () => {
     const userRef = doc(db,'users',user.uid);
     const snap = await getDoc(userRef);
     if (!snap.exists()) {
-      const baseHandle = (user.email||'usuario').split('@')[0].replace(/[^a-zA-Z0-9_]/g,'').toLowerCase() || 'usuario';
+      let base = (user.displayName || '').toLowerCase().replace(/[^a-z0-9_]/g,'').slice(0,14);
+      if (base.length < 3) base = 'user';
+      const handle = base + Math.floor(1000 + Math.random() * 9000);
+      const photo = (user.photoURL && user.photoURL.length <= 500) ? sanitizeImageUrl(user.photoURL) : '';
       await setDoc(userRef, {
-        name: user.displayName || 'Usuario',
-        handle: baseHandle,
+        name: (user.displayName || 'Usuario').slice(0,50),
+        handle,
         country: 'Argentina',
-        email: user.email || '',
-        bio: '', badges: [], avatar: user.photoURL || '',
+        bio: '', badges: [], avatar: photo,
         followers: 0, following: 0,
         createdAt: serverTimestamp()
       });
+      await setDoc(doc(db,'users',user.uid,'private','main'), { email: (user.email || '').slice(0,254), createdAt: serverTimestamp() });
+      await refreshOwnProfile(user.uid);
     }
   } catch(e) {
     if (e.code !== 'auth/popup-closed-by-user') toast('Error al iniciar sesión con Google');
-    console.warn(e);
+    logWarn(e);
   }
 };
 
@@ -1171,6 +1287,7 @@ function showApp(guest) {
       loadAdminFeedback();
       loadPendingForums();
       loadPendingAcademias();
+      loadReports();
     }
     listenNotifications();
     loadFriends();
@@ -1186,7 +1303,7 @@ function showApp(guest) {
 
 function updateUIUser() {
   const init   = (userProfile.name||'U').charAt(0).toUpperCase();
-  const avatar = userProfile.avatar || '';
+  const avatar = sanitizeImageUrl(userProfile.avatar);
   const setAv  = (id) => {
     const el = document.getElementById(id); if (!el) return;
     if (avatar) { el.style.backgroundImage=`url(${avatar})`; el.style.backgroundSize='cover'; el.textContent=''; }
@@ -1241,11 +1358,12 @@ function renderPosts(posts) {
     const isOwn    = !isGuest && currentUser && p.authorId===currentUser.uid;
     const ts       = p.createdAt?.toDate ? timeAgo(p.createdAt.toDate()) : 'ahora';
     const comments = p.comments||[];
+    const safePAvatar = sanitizeImageUrl(p.authorAvatar);
     return `<div class="card post-card" data-id="${p.id}">
       <div class="post-head">
-        <div class="av ${av} av-32" style="${p.authorAvatar?`background-image:url(${p.authorAvatar});background-size:cover;`:''}">${p.authorAvatar?'':init}</div>
+        <div class="av ${av} av-32" style="${safePAvatar?`background-image:url(${escHtml(safePAvatar)});background-size:cover;`:''}">${safePAvatar?'':init}</div>
         <div class="post-user">
-          <div class="post-username" style="cursor:pointer;" onclick="openUserProfile('${p.authorId}','${escHtml(p.authorHandle||'')}')">
+          <div class="post-username" style="cursor:pointer;" onclick="openUserProfile('${p.authorId}','${escJsAttr(p.authorHandle||'')}')">
             ${escHtml(p.authorHandle||'usuario')} ${isOwn?'<span class="post-own-badge">tuyo</span>':''} ${p.authorVerified?'<span class="verified-tick vt-sm" title="Cuenta verificada">✓</span>':''}
           </div>
           <div class="post-meta">${escHtml(p.authorCountry||'')} · ${ts}</div>
@@ -1257,18 +1375,19 @@ function renderPosts(posts) {
         <button class="action-pill" onclick="${isGuest?`openModal('loginRequiredModal')`:`toggleLike(this,${p.likes||0})`}">▲ <span>${p.likes||0}</span></button>
         <button class="action-pill" onclick="toggleComments(this)">◎ <span class="cc">${comments.length}</span></button>
         <button class="action-pill" onclick="${isGuest?`openModal('loginRequiredModal')`:`openSharePost('${p.id}')`}">↗</button>
+        ${(!isOwn&&!isGuest)?`<button class="action-pill" title="Reportar" onclick="reportContent('post','${p.id}')">⚑</button>`:''}
       </div>
       <div class="comments-wrap">
         ${comments.map(c=>`
           <div class="comment">
             <div class="av av-blue av-28">${(c.user||'U').charAt(0).toUpperCase()}</div>
-            <div class="comment-body"><div class="comment-user">${escHtml(c.user||'usuario')}</div><div class="comment-text">${linkifyMentions(escHtml(c.text))}</div><div class="comment-time">${c.time||'ahora'}</div></div>
+            <div class="comment-body"><div class="comment-user">${escHtml(c.user||'usuario')}</div><div class="comment-text">${linkifyMentions(escHtml(c.text))}</div><div class="comment-time">${escHtml(c.time||'ahora')}</div></div>
           </div>`).join('')}
         ${isGuest
           ?`<div style="text-align:center;padding:10px 0;"><button class="btn btn-ghost btn-sm" onclick="openModal('loginRequiredModal')">Iniciá sesión para comentar</button></div>`
           :`<div class="comment-compose">
-              <div class="av av-blue av-28" style="${userProfile?.avatar?`background-image:url(${userProfile.avatar});background-size:cover;`:''}">${userProfile?.avatar?'':myInit}</div>
-              <input class="input comment-input" type="text" placeholder="${comments.length===0?'sé el primero…':'comentar…'}" onkeydown="submitComment(event,this)" data-postid="${p.id}"/>
+              <div class="av av-blue av-28" style="${sanitizeImageUrl(userProfile?.avatar)?`background-image:url(${escHtml(sanitizeImageUrl(userProfile?.avatar))});background-size:cover;`:''}">${sanitizeImageUrl(userProfile?.avatar)?'':myInit}</div>
+              <input class="input comment-input" type="text" maxlength="500" placeholder="${comments.length===0?'sé el primero…':'comentar…'}" onkeydown="submitComment(event,this)" data-postid="${p.id}"/>
               <button class="btn btn-solid btn-sm" onclick="submitCommentBtn(this)">↵</button>
             </div>`}
       </div>
@@ -1315,7 +1434,7 @@ window.publishPost = async () => {
     switchTab('posts');
     toast('✓ Post publicado');
     notifyMentions(content, 'en un post');
-  } catch(e) { toast('Error al publicar.'); console.warn(e); }
+  } catch(e) { toast('Error al publicar.'); logWarn(e); }
   finally { btn.innerHTML='Publicar'; btn.disabled=false; }
 };
 
@@ -1375,7 +1494,7 @@ window.openUserProfileByHandle = async (handle) => {
     const match = snap.docs.find(d => (d.data().handle||'').toLowerCase() === handle.toLowerCase());
     if (!match) { toast('Usuario no encontrado'); return; }
     openUserProfile(match.id, match.data().handle);
-  } catch(e) { console.warn('openUserProfileByHandle:',e); }
+  } catch(e) { logWarn('openUserProfileByHandle:',e); }
 };
 
 async function notifyMentions(text, contextLabel) {
@@ -1389,12 +1508,12 @@ async function notifyMentions(text, contextLabel) {
       if (u && u.id !== currentUser.uid) {
         addDoc(collection(db,'users',u.id,'notifications'), {
           text: `@${userProfile.handle} te mencionó ${contextLabel}`,
-          fromName: userProfile.name, fromHandle: userProfile.handle,
+          fromName: userProfile.name, fromHandle: userProfile.handle, fromUid: currentUser.uid,
           read: false, createdAt: serverTimestamp()
         }).catch(()=>{});
       }
     }
-  } catch(e) { console.warn('notifyMentions:',e); }
+  } catch(e) { logWarn('notifyMentions:',e); }
 }
 
 /* ══════════════════════════════════════
@@ -1410,7 +1529,7 @@ async function loadForums() {
     });
     renderForumsList(forums);
     forumsLoaded = true;
-  } catch(e) { console.warn('loadForums:',e); renderForumsList([]); }
+  } catch(e) { logWarn('loadForums:',e); renderForumsList([]); }
 }
 
 function renderForumsList(forums) {
@@ -1505,22 +1624,24 @@ window.openThread = async (threadId) => {
     const init = (t.authorName||'U').charAt(0).toUpperCase();
     const av = avColors[Math.abs(hashStr(t.authorHandle||''))%avColors.length];
     const tagsHtml = [t.olympiad, t.year, t.level].filter(Boolean).map(x=>`<span class="tag tag-blue">${escHtml(x)}</span>`).join('');
+    const safeTAvatar = sanitizeImageUrl(t.authorAvatar);
+    const safeTImage  = sanitizeImageUrl(t.image);
     document.getElementById('threadContent').innerHTML = `
       <div class="card thread-header-card">
         ${tagsHtml?`<div class="thread-tags">${tagsHtml}</div>`:''}
         <div class="post-content-text" style="font-size:14.5px;">${linkifyMentions(escHtml(t.statement||''))}</div>
         ${t.description?`<div class="post-desc">${linkifyMentions(escHtml(t.description))}</div>`:''}
-        ${t.image?`<img class="thread-img" src="${t.image}"/>`:''}
+        ${safeTImage?`<img class="thread-img" src="${escHtml(safeTImage)}"/>`:''}
         <div style="display:flex;align-items:center;gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid var(--border);">
-          <div class="av ${av} av-28" style="${t.authorAvatar?`background-image:url(${t.authorAvatar});background-size:cover;`:''}">${t.authorAvatar?'':init}</div>
-          <span style="font-size:12.5px;font-weight:500;cursor:pointer;" onclick="openUserProfile('${t.authorId}','${escHtml(t.authorHandle||'')}')">${escHtml(t.authorHandle||'usuario')}</span>
+          <div class="av ${av} av-28" style="${safeTAvatar?`background-image:url(${escHtml(safeTAvatar)});background-size:cover;`:''}">${safeTAvatar?'':init}</div>
+          <span style="font-size:12.5px;font-weight:500;cursor:pointer;" onclick="openUserProfile('${t.authorId}','${escJsAttr(t.authorHandle||'')}')">${escHtml(t.authorHandle||'usuario')}</span>
           ${t.authorVerified?'<span class="verified-tick vt-sm">✓</span>':''}
           <span style="font-size:11px;color:var(--text-3);">· ${ts}</span>
         </div>
       </div>`;
     renderLatexIn(document.getElementById('threadContent'));
     listenReplies(threadId);
-  } catch(e) { console.warn(e); toast('Error al cargar el hilo.'); }
+  } catch(e) { logWarn(e); toast('Error al cargar el hilo.'); }
 };
 
 function listenReplies(threadId) {
@@ -1543,11 +1664,12 @@ function renderReplies(replies) {
         const init = (r.authorName||'U').charAt(0).toUpperCase();
         const av = avColors[Math.abs(hashStr(r.authorHandle||''))%avColors.length];
         const ts = r.createdAt?.toDate ? timeAgo(r.createdAt.toDate()) : 'ahora';
+        const safeRAvatar = sanitizeImageUrl(r.authorAvatar);
         return `<div class="reply-card">
-          <div class="av ${av} av-32" style="${r.authorAvatar?`background-image:url(${r.authorAvatar});background-size:cover;`:''}">${r.authorAvatar?'':init}</div>
+          <div class="av ${av} av-32" style="${safeRAvatar?`background-image:url(${escHtml(safeRAvatar)});background-size:cover;`:''}">${safeRAvatar?'':init}</div>
           <div class="reply-body">
             <div class="reply-head">
-              <span class="reply-author" style="cursor:pointer;" onclick="openUserProfile('${r.authorId}','${escHtml(r.authorHandle||'')}')">${escHtml(r.authorHandle||'usuario')}</span>
+              <span class="reply-author" style="cursor:pointer;" onclick="openUserProfile('${r.authorId}','${escJsAttr(r.authorHandle||'')}')">${escHtml(r.authorHandle||'usuario')}</span>
               ${r.authorVerified?'<span class="verified-tick vt-sm">✓</span>':''}
               <span class="reply-time">${ts}</span>
             </div>
@@ -1577,7 +1699,7 @@ window.submitReply = async () => {
     const prev = document.getElementById('replyLatexPreview');
     prev.style.display='none'; prev.innerHTML='';
     notifyMentions(text, 'en una respuesta');
-  } catch(e) { toast('Error al responder.'); console.warn(e); }
+  } catch(e) { toast('Error al responder.'); logWarn(e); }
 };
 
 window.openProposeForumModal = () => {
@@ -1603,7 +1725,7 @@ window.proposeForum = async () => {
     });
     closeModal('proposeForumModal');
     toast('✓ Foro enviado — lo revisaremos pronto');
-  } catch(e) { toast('Error al enviar.'); console.warn(e); }
+  } catch(e) { toast('Error al enviar.'); logWarn(e); }
   finally { btn.innerHTML='Enviar para revisión'; btn.disabled=false; }
 };
 
@@ -1624,19 +1746,20 @@ window.openNewThreadModal = () => {
   openModal('newThreadModal');
 };
 
-window.handleThreadImage = (input) => {
+window.handleThreadImage = async (input) => {
   const file = input.files[0]; if(!file) return;
-  if (file.size > 600*1024) { toast('La imagen no puede superar 600KB'); input.value=''; return; }
-  const reader = new FileReader();
-  reader.onload = e => {
-    pendingThreadImageDataURL = e.target.result;
+  if (!/^image\//.test(file.type) || file.size > 10*1024*1024) { toast('Elegí una imagen de hasta 10MB'); input.value=''; return; }
+  try {
+    let dataUrl = await fileToSafeDataUrl(file, 1280, 0.8);
+    if (dataUrl.length > 700000) dataUrl = await fileToSafeDataUrl(file, 1024, 0.6);
+    if (dataUrl.length > 700000) { toast('La imagen es demasiado pesada.'); input.value=''; return; }
+    pendingThreadImageDataURL = dataUrl;
     document.getElementById('threadImagePreviewWrap').innerHTML = `
       <div class="img-preview-wrap">
-        <img src="${e.target.result}"/>
+        <img src="${dataUrl}"/>
         <button class="img-preview-remove" onclick="removeThreadImage()">✕</button>
       </div>`;
-  };
-  reader.readAsDataURL(file);
+  } catch(e) { logWarn(e); toast('No se pudo procesar la imagen.'); input.value=''; }
 };
 window.removeThreadImage = () => {
   pendingThreadImageDataURL = null;
@@ -1667,7 +1790,7 @@ window.publishThread = async () => {
     closeModal('newThreadModal');
     toast('✓ Hilo publicado');
     notifyMentions(statement + ' ' + desc, 'en un hilo');
-  } catch(e) { toast('Error al publicar.'); console.warn(e); }
+  } catch(e) { toast('Error al publicar.'); logWarn(e); }
   finally { btn.innerHTML='Publicar hilo'; btn.disabled=false; }
 };
 
@@ -1685,7 +1808,7 @@ window.createOfficialForum = async () => {
     document.getElementById('of-desc').value='';
     toast('✓ Foro creado');
     forumsLoaded=false;
-  } catch(e) { toast('Error.'); console.warn(e); }
+  } catch(e) { toast('Error.'); logWarn(e); }
 };
 
 async function loadPendingForums() {
@@ -1703,7 +1826,7 @@ async function loadPendingForums() {
       <button class="btn btn-solid btn-sm" onclick="approveForum('${f.id}')">Aprobar</button>
       <button class="btn btn-ghost btn-sm" onclick="rejectForum('${f.id}')">Rechazar</button>
     </div>`).join('');
-  } catch(e) { console.warn(e); }
+  } catch(e) { logWarn(e); }
 }
 
 window.approveForum = async (id) => {
@@ -1728,7 +1851,7 @@ async function loadPendingAcademias() {
       </div>
       <button class="btn btn-solid btn-sm" onclick="verifyAcademia('${a.id}')">Verificar</button>
     </div>`).join('');
-  } catch(e) { console.warn('loadPendingAcademias:',e); }
+  } catch(e) { logWarn('loadPendingAcademias:',e); }
 }
 
 window.verifyAcademia = async (id) => {
@@ -1737,7 +1860,7 @@ window.verifyAcademia = async (id) => {
     toast('✓ Academia verificada');
     loadPendingAcademias();
     loadAcademias();
-  } catch(e) { toast('Error.'); console.warn(e); }
+  } catch(e) { toast('Error.'); logWarn(e); }
 };
 
 /* ══════════════════════════════════════
@@ -1755,27 +1878,23 @@ window.submitCommentBtn = (btn)      => { const i=btn.previousElementSibling; if
 
 async function addComment(input) {
   if (!requireAuth()) return;
-  const text=input.value.trim(), postId=input.dataset.postid;
+  const text=input.value.trim().slice(0,500), postId=input.dataset.postid;
+  if (!text) return;
   const wrap=input.closest('.comments-wrap'), row=input.closest('.comment-compose'), card=input.closest('.post-card,.proof-card');
   const c=document.createElement('div'); c.className='comment';
-  c.innerHTML=`<div class="av av-blue av-28">${(userProfile?.name||'U').charAt(0).toUpperCase()}</div><div class="comment-body"><div class="comment-user">${escHtml(userProfile?.handle||'tú')}</div><div class="comment-text">${escHtml(text)}</div><div class="comment-time">ahora</div></div>`;
+  c.innerHTML=`<div class="av av-blue av-28">${escHtml((userProfile?.name||'U').charAt(0).toUpperCase())}</div><div class="comment-body"><div class="comment-user">${escHtml(userProfile?.handle||'tú')}</div><div class="comment-text">${escHtml(text)}</div><div class="comment-time">ahora</div></div>`;
   wrap.insertBefore(c,row); input.value='';
   const cc=card.querySelector('.cc'); if(cc) cc.textContent=parseInt(cc.textContent)+1;
   if (postId) {
     try {
-      const r=doc(db,'posts',postId), s=await getDoc(r);
-      if (s.exists()) {
-        const cms=s.data().comments||[];
-        cms.push({user:userProfile?.handle||'usuario',text,time:'ahora'});
-        await updateDoc(r,{comments:cms});
-      }
-    } catch {}
+      await updateDoc(doc(db,'posts',postId), {
+        comments: arrayUnion({ user:userProfile?.handle||'usuario', uid:currentUser.uid, text, time:'ahora', ts:Date.now() })
+      });
+    } catch(e) { logWarn(e); toast('No se pudo guardar el comentario.'); }
   }
 }
 
-/* ══════════════════════════════════════
-   RANKING
-══════════════════════════════════════ */
+/* RANKING */
 async function loadRanking() {
   try {
     const [ps,us] = await Promise.all([getDocs(collection(db,'posts')),getDocs(collection(db,'users'))]);
@@ -1790,10 +1909,11 @@ async function loadRanking() {
       const init=(u.name||'U').charAt(0).toUpperCase();
       const av=avColors[Math.abs(hashStr(u.handle||''))%avColors.length];
       const isMe=!isGuest&&currentUser&&u.id===currentUser.uid;
+      const safeAvatar=sanitizeImageUrl(u.avatar);
       return`<tr ${isMe?'style="background:var(--blue-dim);"':''}>
         <td class="rank-num" ${isMe?'style="color:var(--blue);"':''}>${i+1}</td>
-        <td><div style="display:flex;align-items:center;gap:8px;cursor:pointer;" onclick="openUserProfile('${u.id}','${escHtml(u.handle||'')}')">
-          <div class="av ${av} av-28" style="${u.avatar?`background-image:url(${u.avatar});background-size:cover;`:''}">${u.avatar?'':init}</div>
+        <td><div style="display:flex;align-items:center;gap:8px;cursor:pointer;" onclick="openUserProfile('${u.id}','${escJsAttr(u.handle||'')}')">
+          <div class="av ${av} av-28" style="${safeAvatar?`background-image:url(${escHtml(safeAvatar)});background-size:cover;`:''}">${safeAvatar?'':init}</div>
           <b>${escHtml(u.handle||'usuario')}</b>
           ${isMe?'<span style="font-size:11px;color:var(--blue);margin-left:4px;">tú</span>':''}
         </div></td>
@@ -1802,7 +1922,7 @@ async function loadRanking() {
         <td class="rank-pts" ${isMe?'style="color:var(--blue);"':''}>${u.pts}</td>
       </tr>`;
     }).join('');
-  } catch(e){console.warn('loadRanking:',e);}
+  } catch(e){logWarn('loadRanking:',e);}
 }
 
 /* ══════════════════════════════════════
@@ -1827,7 +1947,7 @@ async function loadOlimpiadas() {
         <span class="tag ${scopeTag[o.scope]||'tag-blue'}">${escHtml(o.scope)}</span>
         ${currentUser?.uid===OWNER_UID?`<button onclick="deleteOlimpiada('${o.id}')" style="background:none;border:none;color:var(--text-3);cursor:pointer;font-size:13px;padding:0;">🗑</button>`:''}
       </div>`).join('');
-  } catch(e){console.warn('loadOlimpiadas:',e);}
+  } catch(e){logWarn('loadOlimpiadas:',e);}
 }
 
 window.addOlimpiada = async () => {
@@ -1841,7 +1961,7 @@ window.addOlimpiada = async () => {
     document.getElementById('ol-date').value='';
     toast('✓ Olimpiada agregada');
     loadOlimpiadas();
-  } catch(e){toast('Error.');console.warn(e);}
+  } catch(e){toast('Error.');logWarn(e);}
 };
 
 window.deleteOlimpiada = (id) => confirmDelete('¿Borrar esta olimpiada?', async()=>{
@@ -1868,12 +1988,15 @@ window.openUserProfile = async (uid, handle) => {
     const av=avColors[Math.abs(hashStr(u.handle||''))%avColors.length];
     const colors=['var(--blue)','var(--purple)','var(--teal)','var(--amber)'];
     const isMe=!isGuest&&currentUser&&uid===currentUser.uid;
+    const safeUAvatar=sanitizeImageUrl(u.avatar);
+    let isBlocked=false;
+    if(!isMe&&!isGuest&&currentUser){ try{ isBlocked=(await getDoc(doc(db,'users',currentUser.uid,'blocked',uid))).exists(); }catch{} }
     document.getElementById('userProfileContent').innerHTML=`
       <button class="back-btn" onclick="switchTab('posts')">← Volver</button>
       <div class="profile-banner"></div>
       <div class="profile-top">
-        <div class="profile-av ${av}" style="${u.avatar?`background-image:url(${u.avatar});background-size:cover;`:''}">${u.avatar?'':init}</div>
-        ${isMe?`<button class="btn btn-ghost btn-sm" onclick="switchTab('cuenta')">Mi perfil</button>`:''}
+        <div class="profile-av ${av}" style="${safeUAvatar?`background-image:url(${escHtml(safeUAvatar)});background-size:cover;`:''}">${safeUAvatar?'':init}</div>
+        ${isMe?`<button class="btn btn-ghost btn-sm" onclick="switchTab('cuenta')">Mi perfil</button>`:(!isGuest?`<button class="btn btn-ghost btn-sm" onclick="toggleBlock('${uid}',${isBlocked})">${isBlocked?'Desbloquear':'Bloquear'}</button>`:'')}
       </div>
       <div class="profile-name">${escHtml(u.name||handle)} ${u.verified?'<span class="verified-tick vt-lg" title="Cuenta verificada">✓</span>':''}</div>
       <div class="profile-handle">@${escHtml(u.handle||handle)} · ${escHtml(u.country||'')}</div>
@@ -1892,7 +2015,7 @@ window.openUserProfile = async (uid, handle) => {
     document.querySelectorAll('.tab').forEach(p=>p.classList.remove('active'));
     document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
     document.getElementById('tab-user-profile').classList.add('active');
-  } catch(e){console.warn(e);toast('Error al cargar perfil.');}
+  } catch(e){logWarn(e);toast('Error al cargar perfil.');}
 };
 
 /* ══════════════════════════════════════
@@ -1912,9 +2035,10 @@ window.doSearch = async (q) => {
       .forEach(u=>{
         const init=(u.name||'U').charAt(0).toUpperCase();
         const av=avColors[Math.abs(hashStr(u.handle||''))%avColors.length];
-        rows.push(`<div class="search-item" onclick="openUserProfile('${u.id}','${escHtml(u.handle||'')}');closeSearchDD()">
+        const safeAvatar=sanitizeImageUrl(u.avatar);
+        rows.push(`<div class="search-item" onclick="openUserProfile('${u.id}','${escJsAttr(u.handle||'')}');closeSearchDD()">
           <div style="display:flex;align-items:center;gap:8px;">
-            <div class="av ${av} av-28" style="${u.avatar?`background-image:url(${u.avatar});background-size:cover;`:''}">${u.avatar?'':init}</div>
+            <div class="av ${av} av-28" style="${safeAvatar?`background-image:url(${escHtml(safeAvatar)});background-size:cover;`:''}">${safeAvatar?'':init}</div>
             <div><div class="si-title">${hl(escHtml(u.handle||''),q)}</div><div class="si-meta">Usuario · ${escHtml(u.country||'')}</div></div>
           </div>
         </div>`);
@@ -1924,10 +2048,10 @@ window.doSearch = async (q) => {
   try {
     const snap = await getDocs(collection(db,'academias'));
     snap.docs.map(d=>({id:d.id,...d.data()}))
-      .filter(a=>a.verified && (a.name||'').toLowerCase().includes(ql))
+      .filter(a=>{ academiasCache[a.id]=a; return a.verified && (a.name||'').toLowerCase().includes(ql); })
       .slice(0,4)
       .forEach(a=>{
-        rows.push(`<div class="search-item" onclick="openAcademiaDetail(${JSON.stringify(a).replace(/"/g,'&quot;')});closeSearchDD()">
+        rows.push(`<div class="search-item" onclick="openAcademiaById('${a.id}');closeSearchDD()">
           <div class="si-title">${hl(escHtml(a.name||''),q)}</div>
           <div class="si-meta">Academia · ${escHtml(a.loc||'')}</div>
         </div>`);
@@ -2032,7 +2156,7 @@ async function loadFriends() {
     const friends = followersSnap.docs.filter(d=>followingIds.has(d.id)).map(d=>({uid:d.id,...d.data()}));
     friendsCache = friends;
     renderFriends(friends);
-  } catch(e) { console.warn('loadFriends:',e); }
+  } catch(e) { logWarn('loadFriends:',e); }
 }
 
 function renderFriends(friends) {
@@ -2064,14 +2188,13 @@ window.searchMsgUsers = async (q) => {
     res.innerHTML = users.map(u=>{
       const init=(u.name||'U').charAt(0).toUpperCase();
       const av=avColors[Math.abs(hashStr(u.handle||''))%avColors.length];
-      const safeHandle=(u.handle||'').replace(/'/g,"\\'");
-      const safeName=(u.name||'').replace(/'/g,"\\'");
-      return `<div class="msg-user-result" onclick="startChatWith('${u.id}','${safeHandle}','${safeName}','${u.avatar||''}')">
-        <div class="av ${av} av-28" style="${u.avatar?`background-image:url(${u.avatar});background-size:cover;`:''}">${u.avatar?'':init}</div>
+      const safeAvatar = sanitizeImageUrl(u.avatar);
+      return `<div class="msg-user-result" onclick="startChatWith('${u.id}','${escJsAttr(u.handle||'')}','${escJsAttr(u.name||'')}','${escJsAttr(safeAvatar)}')">
+        <div class="av ${av} av-28" style="${safeAvatar?`background-image:url(${escHtml(safeAvatar)});background-size:cover;`:''}">${safeAvatar?'':init}</div>
         <div><div style="font-size:12.5px;font-weight:500;">${escHtml(u.handle||'')}</div><div style="font-size:11px;color:var(--text-3);">${escHtml(u.name||'')}</div></div>
       </div>`;
     }).join('');
-  } catch(e){console.warn(e);}
+  } catch(e){logWarn(e);}
 };
 
 window.startChatWith = async (uid, handle, name, avatar) => {
@@ -2093,7 +2216,7 @@ window.startChatWith = async (uid, handle, name, avatar) => {
       createdAt:serverTimestamp()
     });
     openChat(chatRef.id);
-  } catch(e) { toast('Error al abrir el chat.'); console.warn(e); }
+  } catch(e) { toast('Error al abrir el chat.'); logWarn(e); }
 };
 
 function listenChats() {
@@ -2117,7 +2240,7 @@ function renderChatList(chats) {
     chats.map(c => {
       const otherIdx = (c.members||[])[0]===currentUser.uid ? 1 : 0;
       const name = (c.memberNames||[])[otherIdx] || 'usuario';
-      const avatar = (c.memberAvatars||[])[otherIdx] || '';
+      const avatar = sanitizeImageUrl((c.memberAvatars||[])[otherIdx]);
       const otherUid = (c.members||[])[otherIdx];
       const init = name.charAt(0).toUpperCase();
       const av = avColors[Math.abs(hashStr(name))%avColors.length];
@@ -2125,7 +2248,7 @@ function renderChatList(chats) {
       const unread = (c.unread && c.unread[currentUser.uid]) > 0;
       const active = c.id === currentChatId ? 'active' : '';
       return `<div class="chat-list-item ${active}" data-chatid="${c.id}" onclick="openChat('${c.id}')">
-        <div class="av ${av} av-40" style="${avatar?`background-image:url(${avatar});background-size:cover;`:''}">${avatar?'':init}</div>
+        <div class="av ${av} av-40" style="${avatar?`background-image:url(${escHtml(avatar)});background-size:cover;`:''}">${avatar?'':init}</div>
         <div style="flex:1;min-width:0;">
           <div class="chat-list-name">${escHtml(name)}</div>
           <div class="chat-list-prev">${escHtml(c.lastMsg||'')}</div>
@@ -2148,19 +2271,19 @@ window.openChat = async (chatId) => {
     const otherIdx = (chat.members||[])[0]===currentUser.uid ? 1 : 0;
     const otherUid = (chat.members||[])[otherIdx];
     const otherName = (chat.memberNames||[])[otherIdx] || 'usuario';
-    const otherAvatar = (chat.memberAvatars||[])[otherIdx] || '';
+    const otherAvatar = sanitizeImageUrl((chat.memberAvatars||[])[otherIdx]);
 
     updateDoc(doc(db,'chats',chatId), {[`unread.${currentUser.uid}`]:0}).catch(()=>{});
 
     const win = document.getElementById('chatWindow');
     win.innerHTML = `
       <div class="chat-header">
-        <div class="av av-blue av-32" style="${otherAvatar?`background-image:url(${otherAvatar});background-size:cover;`:''}">${otherAvatar?'':otherName.charAt(0).toUpperCase()}</div>
-        <div class="chat-header-name" onclick="openUserProfile('${otherUid}','${escHtml(otherName)}')">${escHtml(otherName)}</div>
+        <div class="av av-blue av-32" style="${otherAvatar?`background-image:url(${escHtml(otherAvatar)});background-size:cover;`:''}">${otherAvatar?'':otherName.charAt(0).toUpperCase()}</div>
+        <div class="chat-header-name" onclick="openUserProfile('${otherUid}','${escJsAttr(otherName)}')">${escHtml(otherName)}</div>
       </div>
       <div class="chat-messages" id="chatMessages"></div>
       <div class="chat-input-bar">
-        <input class="input chat-input" id="chatMsgInput" type="text" placeholder="Escribí un mensaje…" onkeydown="if(event.key==='Enter')sendChatMsg()"/>
+        <input class="input chat-input" id="chatMsgInput" type="text" maxlength="2000" placeholder="Escribí un mensaje…" onkeydown="if(event.key==='Enter')sendChatMsg()"/>
         <button class="chat-send" onclick="sendChatMsg()">➤</button>
       </div>`;
 
@@ -2181,7 +2304,7 @@ window.openChat = async (chatId) => {
       container.scrollTop = container.scrollHeight;
     });
     setTimeout(()=>document.getElementById('chatMsgInput')?.focus(),100);
-  } catch(e) { console.warn(e); }
+  } catch(e) { logWarn(e); }
 };
 
 window.sendChatMsg = async () => {
@@ -2197,9 +2320,9 @@ window.sendChatMsg = async () => {
       const members = snap.data().members||[];
       const unreadUpdate = {};
       members.forEach(uid=>{ if(uid!==currentUser.uid) unreadUpdate[`unread.${uid}`]=increment(1); });
-      await updateDoc(chatRef, {lastMsg:text, lastAt:serverTimestamp(), ...unreadUpdate});
+      await updateDoc(chatRef, {lastMsg:text.slice(0,200), lastAt:serverTimestamp(), ...unreadUpdate});
     }
-  } catch(e){console.warn(e);}
+  } catch(e){logWarn(e);}
 };
 
 window.openSharePost = (postId) => {
@@ -2222,14 +2345,13 @@ window.searchShareUsers = async (q) => {
     res.innerHTML = users.map(u=>{
       const init=(u.name||'U').charAt(0).toUpperCase();
       const av=avColors[Math.abs(hashStr(u.handle||''))%avColors.length];
-      const safeHandle=(u.handle||'').replace(/'/g,"\\'");
-      const safeName=(u.name||'').replace(/'/g,"\\'");
-      return `<div class="msg-user-result" onclick="sharePostWith('${u.id}','${safeHandle}','${safeName}','${u.avatar||''}')">
-        <div class="av ${av} av-28" style="${u.avatar?`background-image:url(${u.avatar});background-size:cover;`:''}">${u.avatar?'':init}</div>
+      const safeAvatar = sanitizeImageUrl(u.avatar);
+      return `<div class="msg-user-result" onclick="sharePostWith('${u.id}','${escJsAttr(u.handle||'')}','${escJsAttr(u.name||'')}','${escJsAttr(safeAvatar)}')">
+        <div class="av ${av} av-28" style="${safeAvatar?`background-image:url(${escHtml(safeAvatar)});background-size:cover;`:''}">${safeAvatar?'':init}</div>
         <div style="font-size:12.5px;font-weight:500;">${escHtml(u.handle||'')}</div>
       </div>`;
     }).join('');
-  } catch(e){console.warn(e);}
+  } catch(e){logWarn(e);}
 };
 
 window.sharePostWith = async (uid, handle, name, avatar) => {
@@ -2258,7 +2380,7 @@ window.sharePostWith = async (uid, handle, name, avatar) => {
     await updateDoc(doc(db,'chats',chatId), {lastMsg:'📤 Post compartido', lastAt:serverTimestamp(), ...unreadUpdate});
     closeModal('sharePostModal');
     toast('✓ Post compartido');
-  } catch(e) { toast('Error al compartir.'); console.warn(e); }
+  } catch(e) { toast('Error al compartir.'); logWarn(e); }
 };
 
 /* ══════════════════════════════════════
@@ -2287,22 +2409,23 @@ window.openEditProfile = () => {
   // Mostrar foto actual
   const z = document.getElementById('avatarPreview');
   if (z) {
-    if (userProfile.avatar) { z.style.backgroundImage=`url(${userProfile.avatar})`; z.style.backgroundSize='cover'; z.innerHTML=''; }
+    const safeAvatar = sanitizeImageUrl(userProfile.avatar);
+    if (safeAvatar) { z.style.backgroundImage=`url(${safeAvatar})`; z.style.backgroundSize='cover'; z.innerHTML=''; }
     else { z.style.backgroundImage=''; z.innerHTML=`<span style="color:var(--text-3);font-size:22px;">📷</span>`; }
   }
   openModal('editProfileModal');
 };
 
-window.handleAvatarFile = (input) => {
+window.handleAvatarFile = async (input) => {
   const file = input.files[0]; if(!file) return;
-  if (file.size > 2*1024*1024) { toast('La imagen no puede superar 2MB'); return; }
-  const reader = new FileReader();
-  reader.onload = e => {
-    pendingAvatarDataURL = e.target.result;
+  if (!/^image\//.test(file.type)) { toast('El archivo debe ser una imagen'); input.value=''; return; }
+  if (file.size > 10*1024*1024) { toast('La imagen no puede superar 10MB'); input.value=''; return; }
+  try {
+    const dataUrl = await fileToSafeDataUrl(file, 256, 0.85);
+    pendingAvatarDataURL = dataUrl;
     const z = document.getElementById('avatarPreview');
-    if (z) { z.style.backgroundImage=`url(${e.target.result})`; z.style.backgroundSize='cover'; z.innerHTML=''; }
-  };
-  reader.readAsDataURL(file);
+    if (z) { z.style.backgroundImage=`url(${dataUrl})`; z.style.backgroundSize='cover'; z.innerHTML=''; }
+  } catch(e) { logWarn(e); toast('No se pudo procesar la imagen.'); input.value=''; }
 };
 
 window.saveProfile = async () => {
@@ -2312,16 +2435,17 @@ window.saveProfile = async () => {
   const bio     = document.getElementById('ep-bio').value.trim();
   const badges  = document.getElementById('ep-badges').value.split(',').map(b=>b.trim()).filter(Boolean);
   if (!name||!handle) { toast('Nombre y usuario son obligatorios'); return; }
+  if (name.length > 50) { toast('El nombre puede tener hasta 50 caracteres'); return; }
+  if (handle !== userProfile.handle && !/^[a-zA-Z0-9_.]{3,20}$/.test(handle)) { toast('El usuario debe tener 3 a 20 caracteres: letras, números, _ o .'); return; }
+  if (country.length > 40 || bio.length > 300) { toast('Revisá el largo de país (40) y bio (300)'); return; }
+  if (badges.length > 10 || badges.some(b=>b.length > 40)) { toast('Máximo 10 medallas, de hasta 40 caracteres'); return; }
 
   const btn = document.getElementById('saveProfileBtn');
   btn.innerHTML='<div class="spinner" style="width:14px;height:14px;border-width:2px;"></div>'; btn.disabled=true;
 
   try {
     let avatarURL = userProfile.avatar || '';
-    // Guardar foto como base64 directo en Firestore (sin Firebase Storage)
-    if (pendingAvatarDataURL) {
-      avatarURL = pendingAvatarDataURL;
-    }
+    if (pendingAvatarDataURL) avatarURL = pendingAvatarDataURL;
 
     const data = {name,handle,country,bio,badges,avatar:avatarURL,updatedAt:serverTimestamp()};
     await updateDoc(doc(db,'users',currentUser.uid), data);
@@ -2330,27 +2454,30 @@ window.saveProfile = async () => {
     updateUIUser();
     closeModal('editProfileModal');
     toast('✓ Perfil actualizado');
-  } catch(e) { toast('Error al guardar.'); console.warn(e); }
+  } catch(e) { toast('Error al guardar.'); logWarn(e); }
   finally { btn.innerHTML='Guardar'; btn.disabled=false; }
 };
 
-/* ══════════════════════════════════════
-   ACADEMIAS
-══════════════════════════════════════ */
+/* ACADEMIAS */
 async function loadAcademias() {
   try {
     const snap=await getDocs(collection(db,'academias'));
     renderAcademias(snap.docs.map(d=>({id:d.id,...d.data()})));
-  } catch(e) { console.warn('loadAcademias:',e); renderAcademias([]); }
+  } catch(e) { logWarn('loadAcademias:',e); renderAcademias([]); }
 }
 
+let academiasCache = {};
+const safeColor = (col) => avColors.includes(col) ? col : '';
+window.openAcademiaById = (id) => { const a = academiasCache[id]; if (a) openAcademiaDetail(a); };
+
 function renderAcademias(academias) {
+  academiasCache = {}; academias.forEach(a => { academiasCache[a.id] = a; });
   const list=document.getElementById('academiaList');
   if(!academias.length){list.innerHTML=`<div class="empty"><div class="empty-icon">⊙</div><div class="empty-text">No hay academias todavía. ¡Agregá la primera!</div></div>`;return;}
   list.innerHTML=academias.map((a,i)=>{
     const isOwn=!isGuest&&currentUser&&a.submittedBy===currentUser.uid;
-    return`<div class="card academia-card" style="cursor:pointer;" onclick="openAcademiaDetail(${JSON.stringify(a).replace(/"/g,'&quot;')})">
-      <div class="academia-logo ${a.color||avColors[i%avColors.length]}">${escHtml(a.logo||'')}</div>
+    return`<div class="card academia-card" style="cursor:pointer;" onclick="openAcademiaById('${a.id}')">
+      <div class="academia-logo ${safeColor(a.color)||avColors[i%avColors.length]}">${escHtml(a.logo||'')}</div>
       <div class="academia-info">
         <div class="academia-name">${escHtml(a.name)} ${a.verified?'<span style="color:var(--teal);font-size:11px;">✓</span>':'<span style="color:var(--amber);font-size:11px;">· pendiente</span>'}</div>
         <div class="academia-loc">${escHtml(a.loc||'')}</div>
@@ -2371,7 +2498,7 @@ window.openAcademiaDetail = (a) => {
     <button class="back-btn" onclick="switchTab('academias')">← Volver a academias</button>
     <div class="academia-detail-banner" style="background:${bg};"></div>
     <div class="academia-detail-top">
-      <div class="academia-detail-logo ${a.color||'av-blue'}">${escHtml(a.logo||'')}</div>
+      <div class="academia-detail-logo ${safeColor(a.color)||'av-blue'}">${escHtml(a.logo||'')}</div>
       <button class="btn-follow" onclick="toggleFollow(this)">seguir</button>
     </div>
     <div class="academia-detail-name">${escHtml(a.name||'')}</div>
@@ -2382,7 +2509,7 @@ window.openAcademiaDetail = (a) => {
     <div class="contact-row">
       ${a.email?`<div class="contact-item"><div class="contact-icon">✉</div><a class="contact-link" href="mailto:${escHtml(a.email)}">${escHtml(a.email)}</a></div>`:''}
       ${a.phone?`<div class="contact-item"><div class="contact-icon">📱</div><span>${escHtml(a.phone)}</span></div>`:''}
-      ${a.web?`<div class="contact-item"><div class="contact-icon">🌐</div><a class="contact-link" href="${escHtml(a.web)}" target="_blank" rel="noopener">${escHtml(a.web)}</a></div>`:''}
+      ${sanitizeLinkUrl(a.web)?`<div class="contact-item"><div class="contact-icon">🌐</div><a class="contact-link" href="${escHtml(sanitizeLinkUrl(a.web))}" target="_blank" rel="noopener noreferrer">${escHtml(sanitizeLinkUrl(a.web))}</a></div>`:''}
       ${!a.email&&!a.phone&&!a.web?`<div style="color:var(--text-3);font-size:13px;">Sin información de contacto.</div>`:''}
     </div>`;
   document.querySelectorAll('.tab').forEach(p=>p.classList.remove('active'));
@@ -2407,6 +2534,7 @@ window.publishAcademia = async () => {
   document.getElementById('fa-name').classList.toggle('has-error',!name);
   document.getElementById('fa-loc').classList.toggle('has-error',!loc);
   if(!name||!loc) return;
+  if (web && !sanitizeLinkUrl(web)) { toast('El sitio web debe empezar con http:// o https://'); return; }
   const btn=document.getElementById('academiaBtn');
   btn.innerHTML='<div class="spinner" style="width:14px;height:14px;border-width:2px;"></div>'; btn.disabled=true;
   try {
@@ -2434,21 +2562,21 @@ window.sendFeedback = async () => {
   try {
     await addDoc(collection(db,'feedback'),{text,cat,fromUid:currentUser.uid,fromHandle:userProfile.handle||'usuario',fromName:userProfile.name||'Usuario',read:false,createdAt:serverTimestamp()});
     document.getElementById('fb-text').value=''; toast('✓ Sugerencia enviada, gracias!'); loadMyFeedback();
-  } catch(e){toast('Error al enviar.');console.warn(e);}
+  } catch(e){toast('Error al enviar.');logWarn(e);}
   finally{btn.innerHTML='Enviar sugerencia';btn.disabled=false;}
 };
 
 async function loadMyFeedback() {
   try {
-    const snap=await getDocs(query(collection(db,'feedback'),orderBy('createdAt','desc')));
-    const mine=snap.docs.map(d=>({id:d.id,...d.data()})).filter(f=>f.fromUid===currentUser.uid);
+    const snap=await getDocs(query(collection(db,'feedback'),where('fromUid','==',currentUser.uid)));
+    const mine=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0));
     const list=document.getElementById('myFeedbackList'); if(!list) return;
     const catLabels={feature:'Nueva funcionalidad',bug:'Bug',diseno:'Diseño',contenido:'Contenido',otro:'Otro'};
     list.innerHTML=!mine.length?'':
       `<div style="font-size:12px;font-weight:500;color:var(--text-3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px;">Tus sugerencias anteriores</div>`+
       mine.map(f=>`<div class="card" style="padding:14px 16px;margin-bottom:8px;">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
-          <span class="tag tag-blue" style="font-size:10px;">${catLabels[f.cat]||f.cat}</span>
+          <span class="tag tag-blue" style="font-size:10px;">${catLabels[f.cat]||escHtml(f.cat)}</span>
           <span style="font-size:11px;color:var(--text-3);">${f.createdAt?.toDate?timeAgo(f.createdAt.toDate()):'ahora'}</span>
         </div>
         <div style="font-size:13px;color:var(--text-2);">${escHtml(f.text)}</div>
@@ -2486,7 +2614,7 @@ function renderAdminFeedback(items) {
       <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
         <div class="av ${av} av-32">${init}</div>
         <div style="flex:1;"><div style="font-size:13px;font-weight:500;">${escHtml(f.fromHandle||'usuario')}</div><div style="font-size:11px;color:var(--text-3);">${ts}</div></div>
-        <span class="tag ${catClass[f.cat]||'tag-blue'}">${catLabels[f.cat]||f.cat}</span>
+        <span class="tag ${catClass[f.cat]||'tag-blue'}">${catLabels[f.cat]||escHtml(f.cat)}</span>
         ${f.read?'':'<span style="width:8px;height:8px;border-radius:50%;background:var(--blue);display:inline-block;flex-shrink:0;"></span>'}
       </div>
       <div style="font-size:13.5px;color:var(--text-1);line-height:1.6;">${escHtml(f.text)}</div>
@@ -2551,6 +2679,86 @@ window.toast = (msg) => {
   t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2400);
 };
 
+window.toggleBlock = async (uid, currentlyBlocked) => {
+  if (!requireAuth()) return;
+  try {
+    const ref = doc(db,'users',currentUser.uid,'blocked',uid);
+    if (currentlyBlocked) await deleteDoc(ref); else await setDoc(ref, { createdAt: serverTimestamp() });
+    toast(currentlyBlocked ? 'Usuario desbloqueado' : 'Usuario bloqueado: ya no puede escribirte');
+    openUserProfile(uid, '');
+  } catch(e) { logWarn(e); toast('Error.'); }
+};
+
+window.reportContent = async (type, targetId) => {
+  if (!requireAuth()) return;
+  const reason = prompt('¿Por qué querés reportar esto? (opcional, máx. 300 caracteres)');
+  if (reason === null) return;
+  try {
+    await addDoc(collection(db,'reports'), { type, targetId, reason: reason.trim().slice(0,300), fromUid: currentUser.uid, createdAt: serverTimestamp() });
+    toast('✓ Reporte enviado, gracias');
+  } catch(e) { logWarn(e); toast('No se pudo enviar el reporte.'); }
+};
+
+function loadReports() {
+  onSnapshot(query(collection(db,'reports'), orderBy('createdAt','desc')), snap => {
+    const list = document.getElementById('reportsList'); if (!list) return;
+    const items = snap.docs.map(d=>({id:d.id,...d.data()}));
+    if (!items.length) { list.innerHTML = '<div style="font-size:12.5px;color:var(--text-3);">No hay reportes.</div>'; return; }
+    list.innerHTML = items.map(r=>`<div class="card pending-forum-row" style="margin-bottom:8px;">
+      <div style="flex:1;min-width:0;">
+        <div style="font-size:13px;font-weight:500;">${escHtml(r.type||'')} · ${escHtml(r.targetId||'')}</div>
+        <div style="font-size:11.5px;color:var(--text-3);">${escHtml(r.reason||'Sin motivo')}</div>
+      </div>
+      ${r.type==='post'?`<button class="btn btn-solid btn-sm" onclick="deleteReportedPost('${r.id}','${escJsAttr(r.targetId||'')}')">Borrar post</button>`:''}
+      <button class="btn btn-ghost btn-sm" onclick="dismissReport('${r.id}')">Descartar</button>
+    </div>`).join('');
+  }, e => logWarn(e));
+}
+window.dismissReport = async (id) => { try { await deleteDoc(doc(db,'reports',id)); } catch(e) { logWarn(e); } };
+window.deleteReportedPost = (rid, pid) => confirmDelete('¿Borrar este post reportado?', async () => {
+  try { await deleteDoc(doc(db,'posts',pid)); await deleteDoc(doc(db,'reports',rid)); toast('✓ Post borrado'); }
+  catch(e) { logWarn(e); toast('Error.'); }
+});
+
+window.openDeleteAccount = () => {
+  if (!requireAuth()) return;
+  document.getElementById('da-confirm').value = '';
+  document.getElementById('da-pass').value = '';
+  const usesPassword = auth.currentUser.providerData.some(p => p.providerId === 'password');
+  document.getElementById('da-pass-field').style.display = usesPassword ? 'flex' : 'none';
+  openModal('deleteAccountModal');
+};
+
+window.deleteMyAccount = async () => {
+  if (!currentUser || isGuest) return;
+  if (document.getElementById('da-confirm').value.trim().toUpperCase() !== 'ELIMINAR') { toast('Escribí ELIMINAR para confirmar'); return; }
+  const btn = document.getElementById('deleteAccountBtn');
+  btn.disabled = true;
+  const user = auth.currentUser; const uid = user.uid;
+  try {
+    if (user.providerData.some(p => p.providerId === 'password')) {
+      const pass = document.getElementById('da-pass').value;
+      if (!pass) { toast('Ingresá tu contraseña'); btn.disabled = false; return; }
+      await reauthenticateWithCredential(user, EmailAuthProvider.credential(user.email, pass));
+    } else {
+      await reauthenticateWithPopup(user, new GoogleAuthProvider());
+    }
+    const delAll = async (q) => { const s = await getDocs(q); for (const d of s.docs) await deleteDoc(d.ref); };
+    await delAll(query(collection(db,'posts'), where('authorId','==',uid)));
+    await delAll(query(collection(db,'academias'), where('submittedBy','==',uid)));
+    for (const sub of ['notifications','following','followers','blocked']) await delAll(collection(db,'users',uid,sub));
+    await deleteDoc(doc(db,'users',uid,'private','main')).catch(()=>{});
+    await deleteDoc(doc(db,'users',uid));
+    await deleteUser(user);
+    closeModal('deleteAccountModal');
+    toast('Tu cuenta fue eliminada');
+  } catch(e) {
+    logWarn(e);
+    toast((e.code === 'auth/wrong-password' || e.code === 'auth/invalid-credential') ? 'Contraseña incorrecta' : 'No se pudo eliminar la cuenta. Intentá de nuevo.');
+    btn.disabled = false;
+  }
+};
+
 function confirmDelete(msg, onConfirm) {
   document.getElementById('confirmDeleteMsg').textContent = msg;
   const btn=document.getElementById('confirmDeleteBtn');
@@ -2582,7 +2790,7 @@ window.searchVerifyUsers = async (q) => {
         </button>
       </div>`;
     }).join('');
-  } catch(e) { console.warn(e); }
+  } catch(e) { logWarn(e); }
 };
 
 window.toggleVerified = async (uid, currently) => {
@@ -2590,7 +2798,7 @@ window.toggleVerified = async (uid, currently) => {
     await updateDoc(doc(db,'users',uid), { verified: !currently });
     toast(currently ? 'Verificación retirada' : '✓ Usuario verificado');
     searchVerifyUsers(document.getElementById('verifySearch').value);
-  } catch(e) { toast('Error.'); console.warn(e); }
+  } catch(e) { toast('Error.'); logWarn(e); }
 };
 </script>
 </body>
